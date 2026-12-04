@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bugambilia | Raíces de Salud</title>
+
+<style>
+:root {
+  --rosa: #ed2581;
+  --morado: #7627a9;
+  --verde: #24834c;
+  --crema: #fff8ed;
+  --dorado: #f5b82e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  background: var(--crema);
+  color: #39303a;
+  line-height: 1.7;
+}
+
+header {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 40px 20px;
+  background:
+  linear-gradient(90deg,rgba(62,0,65,.72),rgba(174,0,100,.35)),
+  url("https://upload.wikimedia.org/wikipedia/commons/6/68/Bougainvilea_bracts.jpg")
+  center/cover;
+}
+
+.hero {
+  max-width: 850px;
+  animation: aparecer 1.5s ease;
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(3rem, 9vw, 6rem);
+  text-shadow: 3px 3px 12px #46003e;
+}
+
+header p {
+  font-size: 1.2rem;
+  margin: 15px 0 30px;
+}
+
+.boton {
+  display: inline-block;
+  background: var(--dorado);
+  color: #54204a;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.boton:hover {
+  background: white;
+  transform: scale(1.08);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #7627a9;
+  padding: 14px 8px;
+  text-align: center;
+  box-shadow: 0 3px 12px #0002;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 7px 10px;
+  font-size: .9rem;
+  display: inline-block;
+}
+
+nav a:hover {
+  color: #ffda72;
+}
+
+section {
+  padding: 65px 7%;
+  scroll-margin-top: 65px;
+}
+
+.titulo {
+  text-align: center;
+  color: var(--morado);
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+}
+
+.titulo::after {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 85px;
+  margin: 10px auto;
+  background: var(--rosa);
+  border-radius: 10px;
+}
+
+.contenedor {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+  gap: 30px;
+  align-items: center;
+}
+
+.intro img {
+  width: 100%;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px #0002;
+}
+
+.texto p {
+  margin-bottom: 15px;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+
+.tarjeta {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px #0001;
+  transition: .4s;
+  border-bottom: 5px solid var(--rosa);
+}
+
+.tarjeta:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 12px 25px #7627a933;
+}
+
+.tarjeta h3 {
+  color: var(--rosa);
+  margin-bottom: 10px;
+}
+
+.tarjeta .emoji {
+  font-size: 2.5rem;
+}
+
+.fondo-rosa {
+  background: #ffe6f1;
+}
+
+.fondo-verde {
+  background: #e5f4e8;
+}
+
+.fondo-morado {
+  background: #f0e4fa;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 20px;
+}
+
+.galeria img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: .4s;
+  box-shadow: 0 5px 15px #0002;
+}
+
+.galeria img:hover {
+  transform: scale(1.04);
+}
+
+figcaption {
+  text-align: center;
+  padding: 10px;
+  color: var(--morado);
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+td {
+  padding: 13px;
+  border-bottom: 1px solid #eee;
+}
+
+td:first-child {
+  color: var(--morado);
+  font-weight: bold;
+  width: 35%;
+}
+
+tr:nth-child(even) {
+  background: #fff0f6;
+}
+
+.destacado {
+  background: linear-gradient(120deg,#ed2581,#7627a9);
+  color: white;
+  padding: 35px;
+  border-radius: 22px;
+  text-align: center;
+}
+
+.destacado h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.envase {
+  background: white;
+  color: #59314e;
+  width: 190px;
+  min-height: 300px;
+  margin: 25px auto;
+  border-radius: 25px 25px 35px 35px;
+  border: 5px solid #e6c3d7;
+  padding: 20px;
+  box-shadow: 0 8px 20px #0003;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.envase .flor {
+  font-size: 4rem;
+}
+
+.envase h3 {
+  color: var(--rosa);
+  font-family: Georgia, serif;
+}
+
+.aviso {
+  background: #fff2ce;
+  border-left: 5px solid #e6a400;
+  padding: 18px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.sabias {
+  background: linear-gradient(130deg,#ffcf62,#ff80ae);
+  padding: 35px;
+  border-radius: 22px;
+  text-align: center;
+  color: #54204a;
+  animation: flotar 3s infinite ease-in-out;
+}
+
+.sabias h2 {
+  font-size: 2rem;
+}
+
+footer {
+  background: #461b58;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+footer p {
+  margin: 8px;
+}
+
+@keyframes aparecer {
+  from {opacity: 0; transform: translateY(35px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes flotar {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-7px);}
+}
+
+@media(max-width:600px) {
+  nav a {font-size: .78rem; margin: 5px;}
+  section {padding: 45px 5%;}
+  .titulo {font-size: 1.8rem;}
+  header {min-height: 75vh;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="hero">
+    <h1>Bugambilia</h1>
+    <p>La belleza de la naturaleza y la tradición de nuestras raíces.</p>
+    <a href="#descripcion" class="boton">Descubrir la planta 🌺</a>
+  </div>
+</header>
+
+<nav>
+  <a href="#descripcion">Descripción</a>
+  <a href="#caracteristicas">Características</a>
+  <a href="#taxonomia">Taxonomía</a>
+  <a href="#habitat">Hábitat</a>
+  <a href="#usos">Usos</a>
+  <a href="#tonico">Tónico</a>
+  <a href="#galeria">Galería</a>
+</nav>
+
+<section id="descripcion">
+  <div class="contenedor">
+    <h2 class="titulo">🌺 Conociendo la bugambilia</h2>
+
+    <div class="intro">
+      <div class="texto">
+        <h2 style="color:#ed2581">¿Qué es la bugambilia?</h2>
+        <p>
+          La bugambilia es una planta ornamental conocida por sus
+          colores intensos y sus ramas trepadoras. Su nombre científico
+          pertenece al género <i>Bougainvillea</i> y forma parte de
+          la familia Nyctaginaceae.
+        </p>
+        <p>
+          Es originaria de Sudamérica y actualmente se encuentra
+          en muchos países de clima cálido, incluyendo México.
+        </p>
+        <p>
+          Es conocida también como buganvilla, veranera,
+          trinitaria y flor de papel.
+        </p>
+      </div>
+
+      <img
+      src="https://upload.wikimedia.org/wikipedia/commons/6/68/Bougainvilea_bracts.jpg"
+      alt="Fotografía real de las brácteas de bugambilia">
+    </div>
+  </div>
+</section>
+
+<section id="caracteristicas" class="fondo-rosa">
+  <div class="contenedor">
+    <h2 class="titulo">Características técnicas</h2>
+
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <div class="emoji">🌿</div>
+        <h3>Hojas</h3>
+        <p>Son verdes, simples, ovaladas y generalmente alternas.</p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="emoji">🌸</div>
+        <h3>Brácteas</h3>
+        <p>Son estructuras parecidas al papel, de colores rosa, rojo,
+        morado, naranja y blanco.</p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="emoji">🌳</div>
+        <h3>Tallo</h3>
+        <p>Es leñoso, ramificado y puede desarrollar espinas.</p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="emoji">☀️</div>
+        <h3>Luz solar</h3>
+        <p>Prefiere lugares soleados y necesita buena iluminación.</p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="emoji">💧</div>
+        <h3>Agua</h3>
+        <p>Requiere riego moderado y un suelo con buen drenaje.</p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="emoji">🌱</div>
+        <h3>Crecimiento</h3>
+        <p>Puede crecer como arbusto, enredadera o planta trepadora.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="taxonomia">
+  <div class="contenedor">
+    <h2 class="titulo">🔬 Clasificación taxonómica</h2>
+
+    <table>
+      <tr><td>Reino</td><td>Plantae</td></tr>
+      <tr><td>Filo</td><td>Streptophyta</td></tr>
+      <tr><td>Clase</td><td>Equisetopsida</td></tr>
+      <tr><td>Orden</td><td>Caryophyllales</td></tr>
+      <tr><td>Familia</td><td>Nyctaginaceae</td></tr>
+      <tr><td>Género</td><td><i>Bougainvillea</i></td></tr>
+      <tr><td>Especie de referencia</td><td><i>Bougainvillea spectabilis</i> Willd.</td></tr>
+    </table>
+
+    <p style="margin-top:18px">
+      Nota: la bugambilia es un género que incluye distintas especies
+      y variedades ornamentales.
+    </p>
+  </div>
+</section>
+
+<section id="habitat" class="fondo-verde">
+  <div class="contenedor">
+    <h2 class="titulo">🌎 Hábitat y distribución</h2>
+
+    <div class="intro">
+      <img
+      src="https://www.visitarb.com/thumbs/Bougainvillea-spectabilis_8966.jpg"
+      alt="Bugambilia creciendo sobre una pared">
+
+      <div class="texto">
+        <h2 style="color:#24834c">¿Dónde vive?</h2>
+        <p>
+          Su origen se encuentra en Sudamérica, especialmente
+          en países como Brasil, Perú, Bolivia y Argentina.
+        </p>
+        <p>
+          Actualmente se cultiva en regiones tropicales y
+          subtropicales de diferentes partes del mundo.
+        </p>
+        <p>
+          Se adapta a jardines, patios, parques y espacios urbanos.
+          Prefiere temperaturas cálidas, exposición al sol y suelos
+          que no acumulen demasiada agua.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="usos">
+  <div class="contenedor">
+    <h2 class="titulo">🌿 Usos de la bugambilia</h2>
+
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <div class="emoji">🍵</div>
+        <h3>Uso medicinal tradicional</h3>
+        <p>
+          En la herbolaria mexicana, las flores y brácteas se han
+          utilizado tradicionalmente en infusiones relacionadas
+          con el alivio de la tos y las molestias respiratorias.
+        </p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="emoji">🏡</div>
+        <h3>Uso ornamental</h3>
+        <p>
+          Se utiliza para decorar jardines, fachadas, muros,
+          pérgolas y espacios públicos gracias a sus colores.
+        </p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="emoji">🔬</div>
+        <h3>Investigación botánica</h3>
+        <p>
+          Sus pigmentos y compuestos vegetales, como los
+          flavonoides y compuestos fenólicos, son estudiados
+          por su interés científico.
+        </p>
+      </article>
+    </div>
+
+    <div class="aviso">
+      <strong>Importante:</strong> Los usos medicinales mencionados
+      pertenecen a la tradición herbolaria. No demuestran por sí
+      mismos que la planta cure enfermedades. No se debe utilizar
+      como sustituto de una valoración o tratamiento médico.
+    </div>
+  </div>
+</section>
+
+<section class="fondo-morado" id="tonico">
+  <div class="contenedor">
+    <h2 class="titulo">🌺 Presentación del tónico botánico</h2>
+
+    <div class="destacado">
+      <h2>RAÍCES DE SALUD</h2>
+      <p>Inspirado en la belleza y tradición de la bugambilia.</p>
+
+      <div class="envase">
+        <div class="flor">🌺</div>
+        <h3>RAÍCES DE SALUD</h3>
+        <p><b>TÓNICO BOTÁNICO</b></p>
+        <p>Inspiración natural</p>
+        <hr style="margin:12px">
+        <small>Proyecto escolar de herbolaria</small>
+      </div>
+
+      <p>Una propuesta de presentación botánica que destaca
+      la identidad y el valor cultural de esta planta.</p>
+    </div>
+
+    <div class="aviso">
+      <strong>Nota del proyecto:</strong> Esta sección muestra
+      un concepto de presentación visual, no un producto
+      medicinal aprobado ni una fórmula para consumir.
+      Su uso y seguridad deben evaluarse antes de cualquier
+      aplicación sobre el cuerpo.
+    </div>
+  </div>
+</section>
+
+<section id="sabias">
+  <div class="contenedor">
+    <div class="sabias">
+      <h2>✨ ¿Sabías qué?</h2>
+      <p>
+        ¡Lo que parece ser la flor de la bugambilia
+        realmente son hojas modificadas llamadas brácteas!
+      </p>
+      <p>
+        Las flores verdaderas son pequeñas y generalmente
+        de color blanco o crema.
+      </p>
+      <div style="font-size:3rem;margin-top:12px">🌺🌿🌸</div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="fondo-rosa">
+  <div class="contenedor">
+    <h2 class="titulo">📸 Galería de fotografías reales</h2>
+
+    <div class="galeria">
+      <figure>
+        <img
+        src="https://upload.wikimedia.org/wikipedia/commons/6/68/Bougainvilea_bracts.jpg"
+        alt="Detalle de las brácteas de bugambilia">
+        <figcaption>Brácteas y flores verdaderas</figcaption>
+      </figure>
+
+      <figure>
+        <img
+        src="https://www.kadiyamrajasrinursery.com/cdn/shop/files/IMG_2716.jpg?v=1689870893&width=800"
+        alt="Bugambilia de color morado">
+        <figcaption>Variedad de color morado</figcaption>
+      </figure>
+
+      <figure>
+        <img
+        src="https://www.visitarb.com/thumbs/Bougainvillea-spectabilis_8966.jpg"
+        alt="Bugambilia trepadora">
+        <figcaption>Bugambilia ornamental</figcaption>
+      </figure>
+
+      <figure>
+        <img
+        src="https://upload.wikimedia.org/wikipedia/commons/6/68/Bougainvilea_bracts.jpg"
+        alt="Detalle de una flor de bugambilia">
+        <figcaption>Detalle de la planta</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <h2 class="titulo">💚 Importancia de la bugambilia</h2>
+    <p style="text-align:center;max-width:850px;margin:auto">
+      La bugambilia es una planta que representa la riqueza
+      de la naturaleza y los conocimientos tradicionales.
+      Su belleza, adaptación y presencia en la cultura mexicana
+      la convierten en una especie muy apreciada.
+      Conocerla nos ayuda a valorar y cuidar nuestra biodiversidad.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <h2>🌺 RAÍCES DE SALUD 🌺</h2>
+  <p>Proyecto escolar de herbolaria</p>
+  <p>Conociendo la naturaleza desde nuestras raíces.</p>
+  <p>© 2026 | Página educativa sobre la bugambilia</p>
+</footer>
+
+<script>
+// Animación de aparición de las secciones
+const observador = new IntersectionObserver((entradas) => {
+  entradas.forEach((entrada) => {
+    if (entrada.isIntersecting) {
+      entrada.target.animate(
+        [
+          {opacity: 0, transform: 'translateY(25px)'},
+          {opacity: 1, transform: 'translateY(0)'}
+        ],
+        {duration: 850, easing: 'ease-out', fill: 'both'}
+      );
+      observador.unobserve(entrada.target);
+    }
+  });
+}, {threshold: 0.12});
+
+document.querySelectorAll('section').forEach((seccion) => {
+  observador.observe(seccion);
+});
+
+// Aviso si alguna fotografía no carga
+document.querySelectorAll('img').forEach((foto) => {
+  foto.addEventListener('error', () => {
+    foto.alt = 'Fotografía no disponible. Comprueba tu conexión.';
+    foto.style.background = '#f5d5e8';
+    foto.style.padding = '20px';
+  });
+});
+</script>
+
+</body>
+</html>
